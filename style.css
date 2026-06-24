@@ -1,0 +1,114 @@
+/* ================= VARIABLES ================= */
+:root {
+    --margin: 35px; 
+    --line-length: 45px; /* LONGUEUR COMMUNE POUR LE MENU ET LE X */
+    --gray-text: #a0a0a0;
+    --line-gray: #d1d1d1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    padding: var(--margin); 
+    background: #fff; color: #000; line-height: 1.2; -webkit-font-smoothing: antialiased; 
+}
+
+/* ================= TYPO ================= */
+i { font-style: italic; font-weight: 400; }
+.brand-text { font-size: 1rem; font-weight: 400; line-height: 1; }
+.gray { color: var(--gray-text); }
+
+/* ================= HEADER ACCUEIL ================= */
+.site-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 80px; }
+.header-left { display: flex; gap: 40px; align-items: flex-start; }
+
+.menu-lines { display: flex; flex-direction: column; gap: 8px; }
+.menu-lines span { 
+    width: var(--line-length); /* Utilisation de la variable */
+    height: 1px; 
+    background: #000; 
+}
+
+/* ================= BIO & LIENS ================= */
+.intro-bio { max-width: 750px; margin-bottom: 80px; }
+.intro-bio p { color: var(--gray-text); font-size: 1.15rem; margin-bottom: 25px; line-height: 1.4; }
+.main-links { display: flex; flex-direction: column; gap: 10px; margin-bottom: 100px; }
+.main-links a { 
+    text-decoration: none; color: #000; width: fit-content;
+    border-bottom: 1px solid var(--line-gray); padding-bottom: 0px; font-size: 1.1rem;
+}
+
+/* ================= GRILLE ACCUEIL ================= */
+.grid { display: grid; grid-template-columns: 1fr; gap: 60px; }
+.card { cursor: pointer; }
+.square-black { width: 100%; aspect-ratio: 1/1; background: #1a1a1a; margin-bottom: 40px; }
+.meta { display: flex; gap: 25px; }
+.num, .meta-txt h3, .meta-txt p { font-size: 1.15rem; font-weight: 400; margin-bottom: 3px; }
+
+/* ================= PAGES DESCRIPTION (OVERLAYS) ================= */
+.overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 2000; display: none; background: #fdfaf3;
+    padding: var(--margin) 0; /* Marge latérale gérée par .with-margin */
+}
+.overlay.active { display: block; overflow-y: auto; }
+
+.with-margin {
+    padding-left: var(--margin);
+    padding-right: var(--margin);
+}
+
+/* LE BOUTON X (ALIGNÉ ET ÉGAL AU MENU) */
+.close-x {
+    position: absolute; 
+    top: var(--margin); 
+    right: var(--margin);
+    width: var(--line-length); /* Même largeur que le menu */
+    height: var(--line-length);
+    background: none; border: none; cursor: pointer; z-index: 2100;
+}
+.close-x::before, .close-x::after { 
+    content: ''; 
+    position: absolute; 
+    width: 100%; /* Prend toute la largeur de .close-x */
+    height: 1px; 
+    background: #000; 
+    left: 0; 
+    top: 50%;
+}
+.close-x::before { transform: rotate(45deg); }
+.close-x::after { transform: rotate(-45deg); }
+
+/* ESPACE RÉDUIT ENTRE LE NOM DU PROJET ET LE X */
+.overlay-header { 
+    margin-top: 100px; /* Réduit de 220px à 100px */
+    display: flex; gap: 25px; margin-bottom: 80px; 
+}
+
+/* TEXTE DE DESCRIPTION EN NOIR */
+.description-body { font-size: 1.15rem; color: #000; margin-bottom: 20px; }
+.description-body p { margin-bottom: 40px; line-height: 1.4; }
+.project-url { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line-gray); }
+
+/* IMAGES PLEIN BORD */
+.square-black.full-width {
+    margin-left: 0; margin-right: 0;
+    width: 100%; margin-bottom: 10px;
+}
+
+/* ================= BAS DE PAGE PROJET ================= */
+.project-bottom { margin-top: 20px; }
+.credits { font-size: 0.85rem; margin-bottom: 60px; max-width: 450px; color: #000; line-height: 1.4; }
+.nav-arrow-container { display: flex; justify-content: flex-end; margin-bottom: 120px; }
+.arrow-chevron { width: 30px; height: 60px; background: none; border: none; cursor: pointer; }
+.arrow-chevron svg { width: 100%; height: 100%; overflow: visible; }
+
+.footer-id .header-left { margin-bottom: 10px; }
+.sub-job { font-size: 0.95rem; color: var(--gray-text); margin-bottom: 25px; }
+
+/* ================= RESPONSIVE ================= */
+@media (min-width: 768px) {
+    .grid { grid-template-columns: 1fr 1fr; column-gap: 50px; }
+    .text-content p, .credits { max-width: 600px; } /* Pour garder une ligne de lecture confortable */
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Halipa | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ================= PAGE D'ACCUEIL ================= -->
+    <header class="site-header">
+        <div class="header-left">
+            <h1 class="brand-text">Victoria Halipa</h1>
+            <p class="brand-text">designer graphique</p>
+        </div>
+        <div class="menu-lines">
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <section class="intro-bio">
+        <p>Graphiste basée à Montréal, diplômée en design graphique de l’École de design de l’UQAM et d’une formation collégiale en graphisme, spécialisée en édition, branding et design web.</p>
+        <p>Je m’intéresse à la typographie, à la hiérarchie de l’information et à la structure. Organisée, responsable et ouverte, je crée des projets beaux et efficaces. Pour moi, le design, c’est jouer avec la matière pour faire naître du sens.</p>
+    </section>
+
+    <nav class="main-links">
+        <a href="mailto:halipavictoria8@gmail.com">halipavictoria8@gmail.com</a>
+        <a href="https://www.instagram.com/victoriahalipa?igsh=MXFzeWtjczEyNG5vcw%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+        <a href="https://www.linkedin.com/in/victoria-halipa-5209a3370/" target="_blank">LinkedIn</a>
+        <a href="#">Mon parcours</a>
+    </nav>
+
+    <main class="grid">
+        <div class="card" onclick="openProject(1)">
+            <div class="square-black"></div>
+            <div class="meta">
+                <span class="num">01</span>
+                <div class="meta-txt">
+                    <h3><i>Point par point.</i></h3>
+                    <h3><i>Typographie en construction</i></h3>
+                    <p>2026</p>
+                    <p class="gray">(Édition+web)</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= PAGE PROJET (IMAGES PLEIN BORD) ================= -->
+    <div id="project-1" class="overlay bg-creme">
+        <!-- Le X a maintenant la même longueur de ligne que le menu -->
+        <button class="close-x" onclick="closeProject()"></button>
+        
+        <div class="overlay-scroll">
+            <header class="overlay-header with-margin">
+                <span class="num">01</span>
+                <div class="meta-txt">
+                    <h3><i>Point par point.</i><br><i>Typographie en construction</i></h3>
+                    <p>2026</p>
+                    <p class="gray">(Édition+web)</p>
+                </div>
+            </header>
+
+            <div class="description-body">
+                <div class="text-content with-margin">
+                    <p><i>Point par point. Typographie en construction</i> explore la typographie comme un geste textile. Inspiré de la broderie, le livre dévoile comment une forme apparaît par la répétition de gestes simples.</p>
+                    <p>Dix variations d'un même alphabet, issues d'un système génératif par code, illustrent ce principe de construction. Chaque lettre se construit point par point, rendant visible le processus de création et met en lumière la richesse d'une forme qui naît de l'accumulation.</p>
+                    <p><a href="https://halipavictoria8-bot.github.io/responsiive/" target="_blank" class="project-url">https://halipavictoria8-bot.github.io/responsiive/</a></p>
+                </div>
+
+                <!-- IMAGES TOUCHANT LES BORDS GAUCHE/DROITE -->
+                <div class="square-black full-width"></div>
+                <div class="square-black full-width"></div>
+                <div class="square-black full-width"></div>
+                <div class="square-black full-width"></div>
+            </div>
+
+            <div class="project-bottom with-margin">
+                <p class="credits">Ce projet a été réalisé à l’école de design de l’UQAM dans le cadre du cours Typographie et Éditions sous la tutelle de Sophie Auger.</p>
+                
+                <div class="nav-arrow-container">
+                    <button class="arrow-chevron" onclick="openProject(2)">
+                        <svg viewBox="0 0 30 60">
+                            <polyline points="5,10 30,30 5,50" fill="none" stroke="black" stroke-width="1.3" stroke-linejoin="miter" stroke-linecap="butt" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="footer-id">
+                    <div class="header-left">
+                        <p class="brand-text">Victoria Halipa</p>
+                        <p class="brand-text">designer graphique</p>
+                    </div>
+                    <div class="sub-job">(édition, branding et design web)</div>
+                    <nav class="main-links footer-links">
+                        <a href="mailto:halipavictoria8@gmail.com">halipavictoria8@gmail.com</a>
+                        <a href="https://www.instagram.com/victoriahalipa?igsh=MXFzeWtjczEyNG5vcw%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+                        <a href="https://www.linkedin.com/in/victoria-halipa-5209a3370/" target="_blank">LinkedIn</a>
+                        <a href="#">Mon parcours</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openProject(id) {
+            document.getElementById('project-' + id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+            history.pushState({project: id}, "");
+        }
+        function closeProject() {
+            document.querySelectorAll('.overlay').forEach(el => el.classList.remove('active'));
+            document.body.style.overflow = 'auto';
+        }
+        window.onpopstate = () => closeProject();
+    </script>
+</body>
+</html>
